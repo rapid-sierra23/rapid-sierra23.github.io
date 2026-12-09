@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随意侵犯npc无法反抗的世界2_沙盒互动叙事新章_自由探索NPC世界</title>
+<meta name="description" content="随意侵犯npc无法反抗的世界2是一款自由沙盒互动叙事作品，本篇介绍世界2的设定、NPC行为逻辑、互动机制与体验建议，带你了解这个开放世界的新变化。">
+<meta name="keywords" content="随意侵犯npc无法反抗的世界2,NPC互动,沙盒世界,开放叙事">
+<meta name="author" content="随意侵犯npc无法反抗的世界2">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --bg:#0f1222;
+  --bg-soft:#161a30;
+  --bg-card:#1c2140;
+  --line:#2b3159;
+  --text:#e8eaf6;
+  --text-dim:#a6abd0;
+  --brand:#6c5ce7;
+  --brand-2:#00cec9;
+  --brand-3:#ff7675;
+  --accent:#fdcb6e;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(108,92,231,.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(0,206,201,.18), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.section{padding:72px 0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:12px;
+  border:1px solid rgba(0,206,201,.35);padding:4px 12px;border-radius:999px;
+}
+h2.title{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.35;letter-spacing:.01em}
+h2.title span{color:var(--brand-2)}
+p.lead{color:var(--text-dim);margin-top:14px;max-width:70ch}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(15,18,34,.78);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.02rem;letter-spacing:.01em}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;font-size:.9rem;color:#fff;font-weight:900;
+  box-shadow:0 6px 16px rgba(108,92,231,.5);
+}
+.logo .txt{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{
+  padding:8px 14px;border-radius:999px;font-size:.92rem;color:var(--text-dim);
+  transition:.22s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:#fff;background:rgba(108,92,231,.25);outline:none}
+.burger{
+  display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg-soft);cursor:pointer;
+}
+.burger span{display:block;width:18px;height:2px;background:var(--text);margin:4px auto;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:var(--bg-soft)}
+.mobile-menu a{display:block;padding:14px 6vw;border-bottom:1px solid var(--line);color:var(--text-dim)}
+.mobile-menu a:hover{color:#fff;background:rgba(108,92,231,.18)}
+
+/* Hero */
+.hero{padding:88px 0 64px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{
+  font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.3;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand-2),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:20px;color:var(--text-dim);font-size:1.03rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;
+  font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.22s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#8a7bf0);color:#fff;box-shadow:0 10px 24px rgba(108,92,231,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(108,92,231,.55)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand-2);transform:translateY(-2px)}
+.hero-card{
+  border-radius:24px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);position:relative;background:var(--bg-card);
+}
+.hero-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.hero-card:hover img{transform:scale(1.04)}
+.hero-card .tag{
+  position:absolute;left:16px;top:16px;background:rgba(15,18,34,.75);backdrop-filter:blur(8px);
+  padding:6px 14px;border-radius:999px;font-size:.78rem;color:var(--brand-2);border:1px solid rgba(0,206,201,.35);
+}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px}
+.stat{min-width:100px}
+.stat b{display:block;font-size:1.6rem;color:#fff;font-weight:800}
+.stat span{font-size:.82rem;color:var(--text-dim)}
+
+/* Cards grid */
+.grid{display:grid;gap:24px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:linear-gradient(180deg,var(--bg-card),var(--bg-soft));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(400px 200px at 100% 0%,rgba(108,92,231,.18),transparent 70%);
+  opacity:0;transition:.3s;pointer-events:none;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(108,92,231,.6);box-shadow:var(--shadow)}
+.card:hover::after{opacity:1}
+.card h3{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card h3 .ico{
+  width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:rgba(108,92,231,.18);color:var(--brand-2);font-size:1rem;
+}
+.card p{color:var(--text-dim);font-size:.94rem}
+
+/* Feature list */
+.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+.feature{
+  display:flex;gap:16px;padding:22px;border-radius:var(--radius);
+  background:var(--bg-soft);border:1px solid var(--line);transition:.25s;
+}
+.feature:hover{border-color:var(--brand-2);background:var(--bg-card)}
+.feature .num{
+  font-size:1.5rem;font-weight:800;color:var(--brand);flex:none;
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.feature h3{font-size:1.02rem;margin-bottom:6px}
+.feature p{color:var(--text-dim);font-size:.9rem}
+
+/* Tabs + filter */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 26px}
+.tab{
+  padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;
+  color:var(--text-dim);font-size:.88rem;cursor:pointer;transition:.22s;font-family:inherit;
+}
+.tab:hover{color:#fff;border-color:var(--brand)}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;font-weight:600}
+.searchbox{display:flex;gap:10px;margin-top:26px;max-width:520px}
+.searchbox input{
+  flex:1;padding:12px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg-soft);color:var(--text);font-size:.92rem;outline:none;font-family:inherit;
+  transition:.2s;
+}
+.searchbox input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(0,206,201,.18)}
+.searchbox input::placeholder{color:#6d739c}
+.search-hint{color:var(--brand-3);font-size:.84rem;margin-top:10px;min-height:1.2em}
+
+/* Articles */
+.article-item{
+  padding:24px;border-radius:var(--radius);border:1px solid var(--line);
+  background:var(--bg-soft);transition:.25s;
+}
+.article-item:hover{border-color:rgba(108,92,231,.55);transform:translateY(-3px)}
+.article-item .meta{
+  display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--text-dim);margin-bottom:10px;
+}
+.article-item .meta .pill{
+  background:rgba(0,206,201,.14);color:var(--brand-2);padding:2px 10px;border-radius:999px;
+}
+.article-item h3{font-size:1.06rem;margin-bottom:8px}
+.article-item p{font-size:.9rem;color:var(--text-dim)}
+.article-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--text-dim);font-size:.82rem;
+  cursor:pointer;transition:.2s;font-family:inherit;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.mini-btn.liked{background:rgba(255,118,117,.16);border-color:var(--brand-3);color:var(--brand-3)}
+.mini-btn.saved{background:rgba(253,203,110,.14);border-color:var(--accent);color:var(--accent)}
+
+/* Reviews */
+.review{
+  padding:22px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--line);
+}
+.review-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;font-weight:800;color:#fff;font-size:.95rem;
+}
+.review-head b{font-size:.95rem}
+.review-head span{font-size:.76rem;color:var(--text-dim)}
+.review p{font-size:.9rem;color:var(--text-dim)}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--bg-soft)}
+.faq-q{
+  width:100%;text-align:left;padding:18px 22px;background:transparent;border:none;color:var(--text);
+  font-size:.98rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  gap:16px;font-family:inherit;
+}
+.faq-q:hover{color:var(--brand-2)}
+.faq-q .chev{transition:.3s;color:var(--brand-2);flex:none}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 22px 20px;color:var(--text-dim);font-size:.9rem}
+
+/* CTA band */
+.cta-band{
+  border-radius:24px;padding:52px 36px;text-align:center;
+  background:linear-gradient(135deg,rgba(108,92,231,.28),rgba(0,206,201,.16));
+  border:1px solid var(--line);
+}
+.cta-band h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:14px}
+.cta-band p{color:var(--text-dim);max-width:60ch;margin:0 auto 26px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:52px 0 30px;background:rgba(15,18,34,.6)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot-grid h4{font-size:.9rem;margin-bottom:14px;color:#fff}
+.foot-grid a,.foot-grid p{font-size:.85rem;color:var(--text-dim);display:block;margin-bottom:8px}
+.foot-grid a:hover{color:var(--brand-2)}
+.foot-bottom{
+  margin-top:36px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:.8rem;color:var(--text-dim);
+}
+.copy-btn{
+  background:transparent;border:1px solid var(--line);color:var(--text-dim);border-radius:999px;
+  padding:6px 16px;font-size:.8rem;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.copy-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+
+/* Toast & Top */
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+  background:rgba(28,33,64,.96);border:1px solid var(--brand-2);color:#fff;
+  padding:12px 22px;border-radius:999px;font-size:.86rem;opacity:0;pointer-events:none;
+  transition:.3s;z-index:100;box-shadow:var(--shadow);backdrop-filter:blur(10px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(28,33,64,.92);color:var(--brand-2);
+  font-size:1.1rem;cursor:pointer;display:grid;place-items:center;z-index:90;
+  opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(8px);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(8,10,20,.7);backdrop-filter:blur(6px);
+  display:grid;place-items:center;z-index:120;opacity:0;pointer-events:none;transition:.28s;padding:20px;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:20px;
+  padding:34px;max-width:480px;width:100%;box-shadow:var(--shadow);transform:translateY(14px);transition:.28s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin-bottom:12px;font-size:1.2rem}
+.modal p{color:var(--text-dim);font-size:.92rem;margin-bottom:20px}
+.modal input,.modal textarea{
+  width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--bg-soft);color:var(--text);font-family:inherit;font-size:.9rem;outline:none;margin-bottom:14px;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand-2)}
+.modal .close-row{display:flex;gap:12px;justify-content:flex-end}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .section{padding:54px 0}
+  .hero{padding:56px 0 44px}
+  .grid-3,.grid-2,.feature-list{grid-template-columns:1fr}
+  .stats{gap:20px}
+  .cta-band{padding:38px 22px}
+  .logo .txt{max-width:150px;font-size:.9rem}
+  .foot-grid{grid-template-columns:1fr}
+  .modal{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark">N</span>
+      <span class="txt">随意侵犯npc无法反抗的世界2</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#intro">世界概览</a>
+      <a href="#mechanic">互动机制</a>
+      <a href="#journal">观察手记</a>
+      <a href="#voices">玩家回声</a>
+      <a href="#faq">常见疑问</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#intro">世界概览</a>
+    <a href="#mechanic">互动机制</a>
+    <a href="#journal">观察手记</a>
+    <a href="#voices">玩家回声</a>
+    <a href="#faq">常见疑问</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Sandbox Narrative · World 2</span>
+        <h1>在<em>随意侵犯npc无法反抗的世界2</em>中，重新理解自由与分寸</h1>
+        <p>作为一款以开放沙盒与 NPC 行为逻辑为核心的互动叙事作品，「随意侵犯npc无法反抗的世界2」把「自由探索」与「规则边界」放在同一条轴线上。世界2 在保留初代高自由度互动的基础上，重写了 NPC 的反馈层与场景记忆系统，让每一次接触都留下可回溯的痕迹。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#mechanic">查看互动机制</a>
+          <a class="btn btn-ghost" href="#journal">阅读观察手记</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>128</b><span>可探索场景模块</span></div>
+          <div class="stat"><b>9.1</b><span>社区体验评分</span></div>
+          <div class="stat"><b>24h</b><span>NPC 行为循环</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <span class="tag">世界2 · 核心场景</span>
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80" alt="随意侵犯npc无法反抗的世界2中的开放沙盒城市夜景氛围图" loading="lazy" width="1200" height="900">
+      </figure>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- Intro -->
+  <section class="section" id="intro">
+    <div class="wrap">
+      <span class="eyebrow">World Overview</span>
+      <h2 class="title">世界2 改变了什么：<span>NPC 从背景板走向回应者</span></h2>
+      <p class="lead">如果说初代作品的重点是「可以做很多事情」，那么「随意侵犯npc无法反抗的世界2」的重点，是「你做的事情会被怎样记住」。世界2 的核心改动集中在三处：行为记录的连续性、NPC 反应的分层逻辑，以及场景本身的叙述密度。</p>
+
+      <div class="grid grid-3" style="margin-top:40px">
+        <article class="card">
+          <h3><span class="ico">◈</span>行为记忆层</h3>
+          <p>世界2 为每个 NPC 建立独立的记忆索引，你在场景中的选择会被写入对应 NPC 的观察记录。再次相遇时，对方的初始态度会依据记录变化，而不是固定模板。</p>
+        </article>
+        <article class="card">
+          <h3><span class="ico">◎</span>反应分层</h3>
+          <p>NPC 的回应被拆成即时反应、延迟反应与场景级反应三层。即时反应表现为动作与表情，延迟反应会在数个游戏时段后出现，场景级反应则影响整片区域的氛围。</p>
+        </article>
+        <article class="card">
+          <h3><span class="ico">✦</span>叙述密度</h3>
+          <p>可探索区域里加入了大量环境叙事：张贴物、留言板、天气变化与街区广播，它们共同构成了「随意侵犯npc无法反抗的世界2」的底色，也让探索本身具备阅读感。</p>
+        </article>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature">
+          <div class="num">01</div>
+          <div>
+            <h3>开放但不失序</h3>
+            <p>沙盒的乐趣来自选择空间，而世界2 用「边界提示」而非「强制拦截」来呈现规则。玩家会先看到环境给予的暗示，再决定下一步怎么做。</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="num">02</div>
+          <div>
+            <h3>会成长的 NPC</h3>
+            <p>NPC 的行为树在多次接触后产生分支，熟悉度、警惕度与信任值三条隐形曲线共同决定对方愿意展示多少信息。</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="num">03</div>
+          <div>
+            <h3>可回溯的现场</h3>
+            <p>场景内发生过的互动会以道具位置、光线变化与背景声的方式留下痕迹，玩家可以回到同一地点，观察世界2 如何消化此前发生的一切。</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="num">04</div>
+          <div>
+            <h3>地域化街区</h3>
+            <p>八个主题街区各自拥有独立的生活节奏与语言习惯，从密集的老城巷道到安静的临水住宅区，为探索提供持续的差异化体验。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- Mechanic -->
+  <section class="section" id="mechanic">
+    <div class="wrap">
+      <span class="eyebrow">Interaction System</span>
+      <h2 class="title">互动机制拆解：<span>三条曲线决定一次接触的走向</span></h2>
+      <p class="lead">在「随意侵犯npc无法反抗的世界2」中，每一次接触都不是单点事件，而是由熟悉度、警惕度与信任值共同推动的结果。下面这份拆解帮助新玩家理解反馈从何而来。</p>
+
+      <div class="tabs" role="tablist" aria-label="机制分类">
+        <button class="tab active" data-filter="all" role="tab" aria-selected="true">全部机制</button>
+        <button class="tab" data-filter="npc" role="tab" aria-selected="false">NPC 行为</button>
+        <button class="tab" data-filter="scene" role="tab" aria-selected="false">场景反馈</button>
+        <button class="tab" data-filter="save" role="tab" aria-selected="false">记录与存档</button>
+      </div>
+
+      <div class="grid grid-3" id="mechGrid">
+        <article class="card" data-cat="npc">
+          <h3><span class="ico">1</span>熟悉度曲线</h3>
+          <p>同一 NPC 的前三次接触会快速累积熟悉度。熟悉度越高，对方愿意主动开启的话题越多，场景中的支线也会随之浮出水面。</p>
+        </article>
+        <article class="card" data-cat="npc">
+          <h3><span class="ico">2</span>警惕度阈值</h3>
+          <p>当互动方式超出 NPC 的舒适区间，警惕度会上升，表现为缩短对话、转移位置或寻找同伴。世界2 会用细微动作而非醒目提示表达这一变化。</p>
+        </article>
+        <article class="card" data-cat="npc">
+          <h3><span class="ico">3</span>信任值解锁</h3>
+          <p>信任值是三条曲线中最慢的一条，但解锁的内容也最深层。部分街区传闻、私人委托与隐藏地点，只有信任值达标后才会出现。</p>
+        </article>
+        <article class="card" data-cat="scene">
+          <h3><span class="ico">4</span>天气联动</h3>
+          <p>雨天会改变 NPC 的停留位置与行进路线，也让街区广播的语速变慢。天气不是贴图，而是影响互动发生的环境变量。</p>
+        </article>
+        <article class="card" data-cat="scene">
+          <h3><span class="ico">5</span>街区氛围值</h3>
+          <p>同一片区域在多次互动后会累积氛围值，从而改变背景音量、灯光色温与路人密度，形成可感知的「地区记忆」。</p>
+        </article>
+        <article class="card" data-cat="save">
+          <h3><span class="ico">6</span>轨迹快照</h3>
+          <p>系统每隔一段游戏时间生成一次轨迹快照，记录你在世界2 中的移动路径与互动节点。快照可以回看，但不影响后续剧情推进。</p>
+        </article>
+      </div>
+
+      <div class="searchbox">
+        <input type="search" id="mechSearch" placeholder="输入机制关键词，如：信任、天气、存档" aria-label="搜索互动机制">
+        <button class="btn btn-primary" id="searchBtn" type="button">筛选</button>
+      </div>
+      <p class="search-hint" id="searchHint" role="status"></p>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- Journal -->
+  <section class="section" id="journal">
+    <div class="wrap">
+      <span class="eyebrow">Field Journal</span>
+      <h2 class="title">观察手记：<span>世界2 里的四个日常片段</span></h2>
+      <p class="lead">以下手记来自长期体验「随意侵犯npc无法反抗的世界2」的玩家记录，聚焦具体的街区与互动瞬间，帮助新玩家建立对世界2 的直观印象。</p>
+
+      <div class="grid grid-2" style="margin-top:38px">
+
+        <article class="article-item">
+          <div class="meta"><span class="pill">老城巷道</span><span>2026-11-18</span><span>阅读 1.2k</span></div>
+          <h3>清晨六点的面包房：一次低语气的接触</h3>
+          <p>老城巷道的面包房只在清晨营业，店主 NPC 会把刚出炉的托盘摆在临街窗口。世界2 在这类小店周围设置了较低的警惕度基线，因此轻声交谈往往能换来对方主动分享街区的旧闻。这类接触不推进主线，却让地图变得更有温度。</p>
+          <div class="article-actions">
+            <button class="mini-btn like" data-count="128"><span aria-hidden="true">♡</span> 点赞 <b>128</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="mini-btn share">分享提示</button>
+          </div>
+        </article>
+
+        <article class="article-item">
+          <div class="meta"><span class="pill">临水住宅</span><span>2026-11-22</span><span>阅读 986</span></div>
+          <h3>傍晚的临水步道：当 NPC 主动改变路线</h3>
+          <p>临水住宅区的步道在傍晚会出现明显的人流变化。世界2 的 NPC 会依据此前的互动记录调整路线，有的会绕开你常出现的转角，有的则会特意停下等你经过。这种细微差别，正是世界2 希望玩家察觉的部分。</p>
+          <div class="article-actions">
+            <button class="mini-btn like" data-count="94"><span aria-hidden="true">♡</span> 点赞 <b>94</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="mini-btn share">分享提示</button>
+          </div>
+        </article>
+
+        <article class="article-item">
+          <div class="meta"><span class="pill">旧仓库区</span><span>2026-11-26</span><span>阅读 1.5k</span></div>
+          <h3>旧仓库区的回声：场景级反馈的样本</h3>
+          <p>旧仓库区是世界2 中环境叙事密度最高的区域之一。墙上的告示、散落的木箱与广播中的断续提示，会在不同时段组合出不同含义。当氛围值累积到一定阶段，整个区域的光线色温都会发生偏移，让人明显感到「这里记住了之前发生的事」。</p>
+          <div class="article-actions">
+            <button class="mini-btn like" data-count="203"><span aria-hidden="true">♡</span> 点赞 <b>203</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="mini-btn share">分享提示</button>
+          </div>
+        </article>
+
+        <article class="article-item">
+          <div class="meta"><span class="pill">中央广场</span><span>2026-11-30</span><span>阅读 1.7k</span></div>
+          <h3>中央广场的长椅：熟悉度带来的意外对话</h3>
+          <p>中央广场的长椅看似普通，却是世界2 中触发高熟悉度对话的常见地点。连续数个游戏日与同一 NPC 在此相遇后，对方会开始讨论更私人的话题，甚至透露一些与街区传闻呼应的线索。这类设计让「反复出现」本身成为一种玩法。</p>
+          <div class="article-actions">
+            <button class="mini-btn like" data-count="167"><span aria-hidden="true">♡</span> 点赞 <b>167</b></button>
+            <button class="mini-btn save"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="mini-btn share">分享提示</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- Voices -->
+  <section class="section" id="voices">
+    <div class="wrap">
+      <span class="eyebrow">Community Voices</span>
+      <h2 class="title">玩家回声：<span>他们如何评价世界2 的分寸感</span></h2>
+      <p class="lead">社区对「随意侵犯npc无法反抗的世界2」的讨论，集中在其对边界的处理方式。以下为整理后的体验反馈，涵盖玩法、氛围与叙事三个维度。</p>
+
+      <div class="grid grid-3" style="margin-top:38px">
+        <div class="review">
+          <div class="review-head">
+            <div class="avatar">林</div>
+            <div><b>林间散步者</b><br><span>体验时长 46 小时</span></div>
+          </div>
+          <p>“世界2 最打动我的是 NPC 会主动避开我常走的路线。那种被记住的感觉，比任何数值奖励都更真实。”</p>
+        </div>
+        <div class="review">
+          <div class="review-head">
+            <div class="avatar">陈</div>
+            <div><b>陈默观潮</b><br><span>体验时长 72 小时</span></div>
+          </div>
+          <p>“老城巷道和临水住宅区完全是两种节奏。前者要轻，后者要慢。随意侵犯npc无法反抗的世界2 用环境教玩家调整自己的互动方式。”</p>
+        </div>
+        <div class="review">
+          <div class="review-head">
+            <div class="avatar">苏</div>
+            <div><b>苏木北岸</b><br><span>体验时长 31 小时</span></div>
+          </div>
+          <p>“信任值这条线设计得很克制，前期几乎感觉不到，但某天 NPC 突然说起一件很久以前的事，那一刻我意识到所有选择都被记下了。”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="title">常见疑问：<span>关于世界2 的高频问题</span></h2>
+      <p class="lead">围绕「随意侵犯npc无法反抗的世界2」的设定、玩法与内容节奏，整理出以下高频疑问，帮助新玩家快速建立预期。</p>
+
+      <div style="margin-top:34px;max-width:860px">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">世界2 与初代最大的区别是什么？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>世界2 在保留开放沙盒框架的同时，重写了 NPC 的记忆索引与反应分层。初代更强调可做之事的多寡，世界2 更强调选择留下的痕迹，以及环境对这些痕迹的回应方式。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">NPC 的警惕度会永久保留吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>警惕度会随时间与场景变化自然回落，但如果同一行为反复出现，回落速度会显著变慢。世界2 的处理方式倾向于「渐进」而非「归零」，这也是其叙事质感的一部分。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">街区氛围值会影响主线进度吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>氛围值主要影响视觉、听觉与路人密度，不直接阻断主线。但在部分支线中，氛围值会改变 NPC 愿不愿意开口的时机，因此值得留意。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">轨迹快照占用的资源多吗？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>轨迹快照以轻量节点形式记录，间隔较长，不会对流畅度造成明显影响。若设备性能有限，也可以在设置中关闭快照回看功能，保留基础记录即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新玩家建议从哪个街区开始？<span class="chev">▾</span></button>
+          <div class="faq-a"><p>建议从老城巷道开始。这里的 NPC 警惕度基线较低，互动节奏舒缓，适合熟悉世界2 的反馈逻辑，再前往临水住宅区或旧仓库区体验更高密度的环境叙事。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>走进随意侵犯npc无法反抗的世界2</h2>
+        <p>把每一次接触当作一次阅读，把每一片街区当作一段需要慢慢理解的文本。世界2 等待你去观察、记录与回望。</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#intro">从头了解世界概览</a>
+          <button class="btn btn-ghost" type="button" id="subBtn">投稿你的观察手记</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>随意侵犯npc无法反抗的世界2</h4>
+        <p>一个以开放沙盒与 NPC 行为逻辑为核心的互动叙事世界。本文档用于介绍世界2 的设定、机制与体验建议。</p>
+        <button class="copy-btn" type="button" id="copyLink">复制本页链接</button>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <a href="#intro">世界概览</a>
+        <a href="#mechanic">互动机制</a>
+        <a href="#journal">观察手记</a>
+        <a href="#voices">玩家回声</a>
+      </div>
+      <div>
+        <h4>内容索引</h4>
+        <a href="#mechanic">熟悉度曲线</a>
+        <a href="#mechanic">警惕度阈值</a>
+        <a href="#journal">街区氛围值</a>
+        <a href="#faq">常见疑问</a>
+      </div>
+      <div>
+        <h4>世界2 关键词</h4>
+        <p>NPC 互动 · 沙盒世界</p>
+        <p>开放叙事 · 行为记忆</p>
+        <p>街区氛围 · 轨迹快照</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 随意侵犯npc无法反抗的世界2 · 内容创作与整理</span>
+      <span>最后更新：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">投稿观察手记</h3>
+    <p>把你的街区记录、互动片段或机制心得写下来，我们会整理后在页面中更新。</p>
+    <input type="text" id="subName" placeholder="你的昵称" aria-label="昵称">
+    <textarea id="subText" rows="4" placeholder="简述你的观察内容，例如街区、时段与 NPC 反应" aria-label="投稿内容"></textarea>
+    <div class="close-row">
+      <button class="btn btn-ghost" type="button" id="modalCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="modalSend">提交</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"随意侵犯npc无法反抗的世界2",
+  "url":"https://example.com/",
+  "description":"随意侵犯npc无法反抗的世界2的官方介绍页，涵盖世界设定、NPC行为逻辑、互动机制与体验建议。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Brand",
+    "name":"随意侵犯npc无法反抗的世界2"
+  },
+  "dateModified":"2026-12-03"
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=burger.getAttribute('aria-expanded')==='true';
+    burger.setAttribute('aria-expanded',String(!open));
+    menu.style.display=open?'none':'block';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      burger.setAttribute('aria-expanded','false');
+      menu.style.display='none';
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>480){toTop.classList.add('show')}else{toTop.classList.remove('show')}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=parseInt(btn.getAttribute('data-count'),10)||0;
+      var num=btn.querySelector('b');
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        num.textContent=n;
+        showToast('已取消点赞');
+      }else{
+        btn.classList.add('liked');
+        num.textContent=n+1;
+        showToast('已点赞这条观察手记');
+      }
+    });
+  });
+
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.innerHTML='<span aria-hidden="true">☆</span> 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.innerHTML='<span aria-hidden="true">★</span> 已收藏';
+        showToast('已加入收藏，方便回看');
+      }
+    });
+  });
+
+  document.querySelectorAll('.share').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showToast('分享提示：复制页面链接即可发送给朋友');
+    });
+  });
+
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    function done(){showToast('链接已复制到剪贴板')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){showToast('复制失败，请手动复制地址栏')});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done()}catch(e){showToast('复制失败，请手动复制地址栏')}
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var ans=item.querySelector('.faq-a');
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-a').style.maxHeight=null;
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        item.classList.add('open');
+        ans.style.maxHeight=ans.scrollHeight+'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  var tabs=document.querySelectorAll('.tab');
+  var cards=document.querySelectorAll('#mechGrid .card');
+  var searchInput=document.getElementById('mechSearch');
+  var searchHint=document.getElementById('searchHint');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var cat=c.getAttribute('data-cat');
+      var text=c.textContent.toLowerCase();
+      var okCat=(currentFilter==='all'||cat===currentFilter);
+      var okKw=(kw===''||text.indexOf(kw)>-1);
+      var show=okCat&&okKw;
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    if(kw===''){
+      if(currentFilter==='all'){searchHint.textContent=''}
+      else{searchHint.textContent='当前分类：'+({npc:'NPC 行为',scene:'场景反馈',save:'记录与存档'}[currentFilter]||'')+''}
+    }else{
+      searchHint.textContent=shown>0?'找到 '+shown+' 条相关机制':'未找到匹配机制，试试「信任」「天气」「存档」等关键词';
+    }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false')});
+      t.classList.add('active');
+      t.setAttribute('aria-selected','true');
+      currentFilter=t.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  document.getElementById('searchBtn').addEventListener('click',applyFilter);
+  searchInput.addEventListener('input',applyFilter);
+
+  var mask=document.getElementById('modalMask');
+  document.getElementById('subBtn').addEventListener('click',function(){
+    mask.classList.add('show');
+    document.getElementById('subName').focus();
+  });
+  document.getElementById('modalCancel').addEventListener('click',function(){
+    mask.classList.remove('show');
+  });
+  document.getElementById('modalSend').addEventListener('click',function(){
+    var name=document.getElementById('subName').value.trim();
+    if(!name){showToast('请先填写昵称');return;}
+    mask.classList.remove('show');
+    document.getElementById('subName').value='';
+    document.getElementById('subText').value='';
+    showToast('投稿已收到，感谢你的观察记录');
+  });
+  mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('show')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')mask.classList.remove('show')});
+})();
+</script>
+</body>
+</html>
